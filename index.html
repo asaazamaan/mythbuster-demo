@@ -70,6 +70,17 @@
       font-size:13px;
       color:var(--muted);
     }
+    .repo-note{
+      margin:10px 0 0;
+      font-size:12px;
+      color:rgba(182,192,255,.78);
+    }
+    .repo-note a{
+      color:var(--muted);
+      text-decoration:underline;
+      text-underline-offset:3px;
+    }
+    .repo-note a:hover{color:var(--accent2)}
     main{margin-top:18px}
     section{
       margin-top:16px;
@@ -200,6 +211,11 @@
         <span class="badge">Evidence grounding (RAG + web search)</span>
         <span class="badge">End-to-end application demo</span>
       </div>
+
+      <p class="repo-note">
+        Source code available on
+        <a href="https://github.com/asaazamaan/MythBuster" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </p>
     </header>
 
     <main>
@@ -228,12 +244,6 @@
      target="_blank"
      rel="noopener">
     Watch demo
-  </a>
-  <a class="btn secondary"
-     href="https://github.com/asaazamaan/MythBuster"
-     target="_blank"
-     rel="noopener">
-    GitHub repository
   </a>
 </div>
 
