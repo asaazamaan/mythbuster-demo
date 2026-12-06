@@ -96,9 +96,9 @@
       letter-spacing:-.01em;
     }
     p{margin:10px 0}
-    ul{margin:10px 0 0 18px}
+    ul{margin:10px 0 0; padding-inline-start:18px}
     .note{
-      border-left:3px solid var(--accent2);
+      border-inline-start:3px solid var(--accent2);
       padding:10px 12px;
       background: rgba(136,240,255,.06);
       border-radius:12px;
@@ -195,6 +195,17 @@
       margin-top:10px;
       border-top:1px solid var(--line);
     }
+
+    .lang-switch{display:flex; justify-content:flex-end; margin:-6px 0 6px}
+    .lang-btn{
+      font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+      color:var(--text); background:rgba(255,255,255,.08);
+      border:1px solid var(--line); border-radius:999px; padding:6px 14px;
+    }
+    .lang-btn:hover{background:rgba(122,162,255,.18)}
+    html[dir="rtl"] body{font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", ui-sans-serif, system-ui, Arial, sans-serif}
+    html[dir="rtl"] h1, html[dir="rtl"] h2{letter-spacing:0}
+    html[dir="rtl"] .lang-switch{justify-content:flex-start}
   </style>
 </head>
 
@@ -202,17 +213,18 @@
   <div class="wrap">
 
     <header>
-      <p class="kicker">AI-powered Arabic medical video fact-checking</p>
+      <div class="lang-switch"><button type="button" id="langToggle" class="lang-btn" aria-label="Switch language">العربية</button></div>
+      <p data-i18n="kicker" class="kicker">AI-powered Arabic medical video fact-checking</p>
       <h1>MythBuster</h1>
-      <p class="subtitle">Automated Fact-Checking for Arabic Videos About Diabetes</p>
+      <p data-i18n="subtitle" class="subtitle">Automated Fact-Checking for Arabic Videos About Diabetes</p>
 
       <div class="badges">
-        <span class="badge">Arabic video → claims → evidence → verdicts</span>
-        <span class="badge">Evidence grounding (RAG + web search)</span>
-        <span class="badge">End-to-end application demo</span>
+        <span data-i18n="badge1" class="badge">Arabic video → claims → evidence → verdicts</span>
+        <span data-i18n="badge2" class="badge">Evidence grounding (RAG + web search)</span>
+        <span data-i18n="badge3" class="badge">End-to-end application demo</span>
       </div>
 
-      <p class="repo-note">
+      <p data-i18n-html="repoNote" class="repo-note">
         Source code available on
         <a href="https://github.com/asaazamaan/MythBuster" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </p>
@@ -222,8 +234,8 @@
 
       <!-- Section: Demo -->
       <section id="demo">
-        <h2>Demo</h2>
-        <p>
+        <h2 data-i18n="hDemo">Demo</h2>
+        <p data-i18n="demoText">
           Watch a recorded walkthrough of MythBuster analyzing a short Arabic diabetes-related video, from transcription and claim extraction to evidence-grounded verdicts.
         </p>
 
@@ -239,7 +251,7 @@
 </div>
 
 <div class="ctaRow">
-  <a class="btn"
+  <a data-i18n="watchBtn" class="btn"
      href="https://www.youtube.com/watch?v=p8ZqCEGbmfs"
      target="_blank"
      rel="noopener">
@@ -250,21 +262,21 @@
 
       <!-- Section: What the demo shows -->
       <section id="what-youll-see">
-        <h2>What the demo shows</h2>
-        <p>In the recorded demo, you will see:</p>
+        <h2 data-i18n="hShows">What the demo shows</h2>
+        <p data-i18n="showsIntro">In the recorded demo, you will see:</p>
         <ul>
-          <li>Submitting a short Arabic diabetes-related video URL</li>
-          <li>Automatic transcription of the spoken Arabic content</li>
-          <li>Extraction of check-worthy medical claims related to diabetes</li>
-          <li>
+          <li data-i18n="show1">Submitting a short Arabic diabetes-related video URL</li>
+          <li data-i18n="show2">Automatic transcription of the spoken Arabic content</li>
+          <li data-i18n="show3">Extraction of check-worthy medical claims related to diabetes</li>
+          <li data-i18n="show4">
             Generation of fact-checking verdicts
             (TRUE / FALSE / PARTIALLY TRUE / INSUFFICIENT INFO)
           </li>
-          <li>
+          <li data-i18n="show5">
             Evidence-grounded Arabic medical explanations that justify the verdicts by synthesizing retrieved medical knowledge
             and explaining the reasoning behind each decision
           </li>
-          <li>
+          <li data-i18n="show6">
             Retrieval of supporting medical evidence with clickable links to trusted sources, including evidence retrieved via
             web search and retrieval-augmented generation (RAG)
           </li>
@@ -273,14 +285,14 @@
 
 <!-- Section: Sample outputs -->
 <section id="outputs">
-  <h2>Sample outputs</h2>
-  <p>Representative screenshots from the system:</p>
+  <h2 data-i18n="hOutputs">Sample outputs</h2>
+  <p data-i18n="outputsIntro">Representative screenshots from the system:</p>
 
   <div class="grid">
     <figure>
       <img src="assets/screenshot-false-verdict.png"
            alt="False medical claim verdict example">
-      <figcaption>
+      <figcaption data-i18n-html="cap1">
         <strong>Screenshot 1:</strong>
         Example of a FALSE verdict correcting medical misinformation with Arabic explanation and supporting evidence.
       </figcaption>
@@ -289,7 +301,7 @@
     <figure>
       <img src="assets/screenshot-true-verdict.png"
            alt="True medical claim verdict example">
-      <figcaption>
+      <figcaption data-i18n-html="cap2">
         <strong>Screenshot 2:</strong>
         Example of a TRUE verdict confirming accurate medical information with evidence grounding.
       </figcaption>
@@ -298,7 +310,7 @@
     <figure>
       <img src="assets/screenshot-not-diabetes.png"
            alt="Non-diabetes-related video handling">
-      <figcaption>
+      <figcaption data-i18n-html="cap3">
         <strong>Screenshot 3:</strong>
         Domain relevance filtering for a video not related to diabetes.
       </figcaption>
@@ -307,14 +319,14 @@
     <figure>
       <img src="assets/screenshot-video-too-long.png"
            alt="Video duration constraint handling">
-      <figcaption>
+      <figcaption data-i18n-html="cap4">
         <strong>Screenshot 4:</strong>
         Input constraint handling for videos exceeding the allowed duration.
       </figcaption>
     </figure>
   </div>
 
-  <div class="note">
+  <div data-i18n="noteVerdicts" class="note">
     Additional verdict types (e.g., PARTIALLY TRUE and INSUFFICIENT INFO)
     are demonstrated in the recorded demo video.
   </div>
@@ -323,28 +335,28 @@
 
       <!-- Section: Tech stack -->
       <section id="stack">
-        <h2>Tech stack</h2>
+        <h2 data-i18n="hStack">Tech stack</h2>
         <ul>
-          <li><strong>Backend:</strong> FastAPI (API orchestration and request handling)</li>
-          <li><strong>Frontend:</strong> React (interactive results visualization)</li>
-          <li><strong>Database:</strong> PostgreSQL (analysis results storage and caching)</li>
-          <li><strong>Retrieval:</strong> RAG + trusted web search (evidence grounding)</li>
-          <li><strong>DevOps:</strong> Docker (containerized full-stack setup)</li>
+          <li data-i18n-html="stack1"><strong>Backend:</strong> FastAPI (API orchestration and request handling)</li>
+          <li data-i18n-html="stack2"><strong>Frontend:</strong> React (interactive results visualization)</li>
+          <li data-i18n-html="stack3"><strong>Database:</strong> PostgreSQL (analysis results storage and caching)</li>
+          <li data-i18n-html="stack4"><strong>Retrieval:</strong> RAG + trusted web search (evidence grounding)</li>
+          <li data-i18n-html="stack5"><strong>DevOps:</strong> Docker (containerized full-stack setup)</li>
         </ul>
       </section>
 
   <!-- Section: About the developer -->
 <section id="developer">
-  <h2>About the developer</h2>
+  <h2 data-i18n="hDev">About the developer</h2>
 
   <div class="twoCol">
     <div>
-      <p>
+      <p data-i18n="dev1">
         I am Ahmed Akhtarulzaman, a Computer Science graduate from King Abdulaziz University
         with a focus on software engineering and artificial intelligence. My work includes
         backend development, APIs, full-stack applications, and AI system integration.
       </p>
-      <p>
+      <p data-i18n="dev2">
         MythBuster was developed as a KAUST Academy AI Specialization graduation project
         and subsequently presented at MENA ML Winter School 2026. For architecture,
         evaluation results, and academic posters, see the GitHub repository.
@@ -353,22 +365,22 @@
       <div class="divider"></div>
 
       <div class="contact">
-        <p><strong>Contact & links</strong></p>
+        <p data-i18n-html="contactTitle"><strong>Contact & links</strong></p>
         <ul>
           <!-- CV link -->
           <!-- <li>CV: <a href="https://github.com/asaazamaan/mythbuster-demo/raw/main/assets/CV.pdf" target="_blank" rel="noopener">View CV</a></li> -->
 
 
           <!-- LinkedIn link -->
-          <li>LinkedIn: <a href="https://www.linkedin.com/in/ahmed-saleh-az/" target="_blank" rel="noopener">LinkedIn Profile</a></li>
+          <li data-i18n-html="liLinkedIn">LinkedIn: <a href="https://www.linkedin.com/in/ahmed-saleh-az/" target="_blank" rel="noopener">LinkedIn Profile</a></li>
           <!-- Email link -->
-          <li>Email: <a href="mailto:asaazamaan@gmail.com">asaazamaan@gmail.com</a></li>
+          <li data-i18n-html="liEmail">Email: <a href="mailto:asaazamaan@gmail.com">asaazamaan@gmail.com</a></li>
         </ul>
       </div>
     </div>
 
     <div>
-      <div class="note">
+      <div data-i18n="noteContact" class="note">
         Want to discuss the project, the pipeline, or implementation details?
         Feel free to reach out via email or LinkedIn.
       </div>
@@ -380,15 +392,91 @@
 </section>
 
 
-      <footer>
+      <footer data-i18n-html="footer">
         © <span id="year"></span> MythBuster — Project demo
       </footer>
 
     </main>
   </div>
 
+
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    (function(){
+      var AR = {
+        kicker: "التحقق من الفيديوهات الطبية العربية بالذكاء الاصطناعي",
+        subtitle: "التحقق الآلي من الادعاءات في الفيديوهات العربية عن السكري",
+        badge1: "فيديو عربي ← ادعاءات ← أدلة ← أحكام",
+        badge2: "أحكام مدعومة بالأدلة (RAG + البحث في الويب)",
+        badge3: "عرض تطبيق متكامل من البداية للنهاية",
+        repoNote: 'الكود المصدري متاح على <a href="https://github.com/asaazamaan/MythBuster" target="_blank" rel="noopener noreferrer">GitHub ↗</a>',
+        hDemo: "العرض التوضيحي",
+        demoText: "شاهد عرضًا مسجلًا لـ MythBuster وهو يحلل فيديو عربيًا قصيرًا عن السكري، بدءًا من تحويل الكلام إلى نص واستخراج الادعاءات، وصولًا إلى أحكام مدعومة بالأدلة.",
+        watchBtn: "شاهد العرض",
+        hShows: "ماذا يعرض الفيديو",
+        showsIntro: "في العرض المسجل سترى:",
+        show1: "إدخال رابط فيديو عربي قصير عن السكري",
+        show2: "تحويل الكلام العربي في الفيديو إلى نص تلقائيًا",
+        show3: "استخراج الادعاءات الطبية المتعلقة بالسكري والتي تستحق التحقق",
+        show4: "إصدار أحكام التحقق (صحيح / غير صحيح / صحيح جزئيًا / معلومات غير كافية)",
+        show5: "شرح طبي بالعربية مدعوم بالأدلة، يبرر كل حكم بتجميع المعرفة الطبية المسترجعة وتوضيح سبب القرار",
+        show6: "استرجاع الأدلة الطبية الداعمة مع روابط قابلة للضغط لمصادر موثوقة، عبر البحث في الويب والاسترجاع المعزز للتوليد (RAG)",
+        hOutputs: "نماذج من المخرجات",
+        outputsIntro: "لقطات شاشة توضيحية من النظام:",
+        cap1: "<strong>لقطة 1:</strong> مثال على حكم «غير صحيح» يصحح معلومة طبية مغلوطة، مع شرح بالعربية وأدلة داعمة.",
+        cap2: "<strong>لقطة 2:</strong> مثال على حكم «صحيح» يؤكد معلومة طبية دقيقة، مع الاستناد إلى الأدلة.",
+        cap3: "<strong>لقطة 3:</strong> تصفية الفيديوهات غير المتعلقة بالسكري.",
+        cap4: "<strong>لقطة 4:</strong> التعامل مع الفيديوهات التي تتجاوز المدة المسموح بها.",
+        noteVerdicts: "أنواع الأحكام الأخرى (مثل «صحيح جزئيًا» و«معلومات غير كافية») موضحة في الفيديو المسجل.",
+        hStack: "التقنيات المستخدمة",
+        stack1: "<strong>الواجهة الخلفية:</strong> FastAPI (تنسيق الـAPI ومعالجة الطلبات)",
+        stack2: "<strong>الواجهة الأمامية:</strong> React (عرض النتائج بشكل تفاعلي)",
+        stack3: "<strong>قاعدة البيانات:</strong> PostgreSQL (تخزين نتائج التحليل والتخزين المؤقت)",
+        stack4: "<strong>الاسترجاع:</strong> RAG + بحث موثوق في الويب (دعم الأحكام بالأدلة)",
+        stack5: "<strong>DevOps:</strong> Docker (تشغيل التطبيق كاملًا في حاويات)",
+        hDev: "عن المطوّر",
+        dev1: "أنا احمد اختر الزمان، خريج علوم الحاسب من جامعة الملك عبدالعزيز، وأركز على هندسة البرمجيات والذكاء الاصطناعي. يشمل عملي تطوير الواجهات الخلفية والـAPIs والتطبيقات المتكاملة، ودمج أنظمة الذكاء الاصطناعي.",
+        dev2: "طُوّر MythBuster مشروعَ تخرج لبرنامج تخصص الذكاء الاصطناعي في أكاديمية كاوست، ثم عُرض في MENA ML Winter School 2026. للاطلاع على البنية ونتائج التقييم والملصقات العلمية، راجع مستودع GitHub.",
+        contactTitle: "<strong>التواصل والروابط</strong>",
+        liLinkedIn: 'LinkedIn: <a href="https://www.linkedin.com/in/ahmed-saleh-az/" target="_blank" rel="noopener">الملف الشخصي</a>',
+        liEmail: 'البريد: <a href="mailto:asaazamaan@gmail.com">asaazamaan@gmail.com</a>',
+        noteContact: "هل تود مناقشة المشروع أو خط المعالجة أو تفاصيل التنفيذ؟ تواصل معي عبر البريد أو LinkedIn.",
+        footer: '© <span id="year"></span> MythBuster — عرض المشروع'
+      };
+      var EN = {}, META = {
+        en: {title: "MythBuster — Demo", btn: "العربية"},
+        ar: {title: "MythBuster — عرض المشروع", btn: "English"}
+      };
+      var nodes = document.querySelectorAll('[data-i18n],[data-i18n-html]');
+      nodes.forEach(function(el){
+        var k = el.getAttribute('data-i18n') || el.getAttribute('data-i18n-html');
+        EN[k] = el.hasAttribute('data-i18n-html') ? el.innerHTML : el.textContent;
+      });
+      function apply(lang){
+        var dict = lang === 'ar' ? AR : EN;
+        nodes.forEach(function(el){
+          var html = el.hasAttribute('data-i18n-html');
+          var k = el.getAttribute(html ? 'data-i18n-html' : 'data-i18n');
+          if (dict[k] === undefined) return;
+          if (html) el.innerHTML = dict[k]; else el.textContent = dict[k];
+        });
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.title = META[lang].title;
+        document.getElementById('langToggle').textContent = META[lang].btn;
+        var y = document.getElementById('year');
+        if (y) y.textContent = new Date().getFullYear();
+      }
+      var params = new URLSearchParams(location.search);
+      var lang = params.get('lang') === 'ar' ? 'ar' : 'en';
+      apply(lang);
+      document.getElementById('langToggle').addEventListener('click', function(){
+        lang = lang === 'ar' ? 'en' : 'ar';
+        apply(lang);
+        var u = new URL(location.href);
+        if (lang === 'ar') u.searchParams.set('lang', 'ar'); else u.searchParams.delete('lang');
+        history.replaceState(null, '', u.toString());
+      });
+    })();
   </script>
 </body>
 </html>
